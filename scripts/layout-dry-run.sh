@@ -74,7 +74,7 @@ for app in alpha beta; do
   check "$app: data/meta.json written in the app directory" "[ -s '$SITE/$app/data/meta.json' ]"
   check "$app: data/charts/ui-components.json written" "[ -s '$SITE/$app/data/charts/ui-components.json' ]"
   check "$app: meta.repo is the app's repository" "grep -q '\"repo\":\"org/$app-app\"' '$SITE/$app/data/meta.json'"
-  check "$app: updated date inlined into the page" "grep -q '<b id=\"updated\">2025-06-01</b>' '$SITE/$app/index.html'"
+  check "$app: updated date inlined into the page" "grep -q '<b id=\"updated\">$(date -u +%F)</b>' '$SITE/$app/index.html'"
   check "$app: raw.json removed" "[ ! -e '$SITE/$app/data/raw.json' ]"
 done
 check "alpha: roadmap board filled between the markers" "tr -d '\\n' <'$SITE/alpha/index.html' | grep -q 'roadmap:board:start-->[[:space:]]*<div class=\"col\"'"
