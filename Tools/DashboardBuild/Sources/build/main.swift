@@ -745,11 +745,13 @@ for c in charts {
 let repoJSON: String
 if let repo = doc["repo"] as? String { repoJSON = jsonString(repo) } else { repoJSON = "null" }
 let years = max(1, pyRound((Double(maxTs) - Double(minTs)) / (365.25 * DAY_MS)))
-let meta = "{\"repo\":\(repoJSON),\"updated\":\(maxTs),\"bounds\":{\"min\":\(minTs),\"max\":\(maxTs)},\"years\":\(years),\"hero\":\(heroJSON)}"
+// "updated" is when this build ran (the deploy), not the newest data point.
+let builtMs = Int64(Date().timeIntervalSince1970 * 1000)
+let meta = "{\"repo\":\(repoJSON),\"updated\":\(builtMs),\"bounds\":{\"min\":\(minTs),\"max\":\(maxTs)},\"years\":\(years),\"hero\":\(heroJSON)}"
 try? meta.write(toFile: "\(root)/data/meta.json", atomically: true, encoding: .utf8)
 
 // Inline the "updated" date so the page doesn't flicker a "—" while meta loads.
-let (dy, dm, dd) = civilFromDays(maxTs / 1000 / 86400)
+let (dy, dm, dd) = civilFromDays(builtMs / 1000 / 86400)
 let date = String(format: "%04d-%02d-%02d", dy, dm, dd)
 let indexPath = "\(root)/index.html"
 if !allTs.isEmpty, var html = try? String(contentsOfFile: indexPath, encoding: .utf8) {
