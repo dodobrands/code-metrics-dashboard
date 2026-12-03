@@ -2,7 +2,17 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
-import { columnKey, markdown, metricProgress, progress } from "./kaiten-roadmap.mjs";
+import { isPublished, columnKey, markdown, metricProgress, progress } from "./kaiten-roadmap.mjs";
+
+test("QA publication requires iOS among Platforms; other lanes still need only the publish flag", () => {
+  const ios = 106914, android = 106915;
+  const card = (publish, platforms) => ({ properties: { id_681824: publish, id_299126: platforms } });
+  assert.ok(isPublished(card(true, [android, ios]), ios));
+  assert.ok(!isPublished(card(false, [ios]), ios));
+  assert.ok(!isPublished(card(true, [android]), ios));
+  assert.ok(!isPublished(card(true, undefined), ios));
+  assert.ok(isPublished(card(true, undefined)));
+});
 
 test("Kaiten column type picks the roadmap column; Cancelled and missing are dropped", () => {
   assert.equal(columnKey({ title: "Backlog", type: 1 }), "backlog");

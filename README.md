@@ -109,16 +109,18 @@ fields.
 ### Connect an app
 
 Add `<dir>/roadmap/kaiten.json` with the Kaiten filters for that app. Each filter is a set of
-`GET /cards` query parameters, passed to Kaiten as is, so any filter the API supports works
+`GET /cards` query parameters, optionally with a `platformId` to match in the card’s Platforms field.
+The remaining parameters go to Kaiten unchanged
 (`board_id`, `lane_id`, `type_id`, `tag_ids`, …). Of the cards the filters return, only ticked
-ones are published. Dodo iOS takes the iOS-guild lane of Dodo Epics and the Technical lane of
-Projects:
+ones are published. Dodo iOS reads the iOS-guild lane, the Technical lane of Projects, and
+the QA-guild lane for cards whose Platforms include iOS:
 
 ```json
 {
   "filters": [
     { "board_id": 1072766, "lane_id": 1374853 },
-    { "board_id": 1004113, "lane_id": 1967603 }
+    { "board_id": 1004113, "lane_id": 1967603 },
+    { "board_id": 1072766, "lane_id": 1378002, "platformId": 106914 }
   ],
   "progressSource": {
     "58347915": { "chart": "tests-imports", "done": ["import Testing"], "left": ["import XCTest"] },
