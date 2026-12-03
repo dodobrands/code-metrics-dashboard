@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { test } from "node:test";
-import { isPublished, columnKey, markdown, metricProgress, progress } from "./kaiten-roadmap.mjs";
+import { columnKey, isPublished, markdown, metricProgress, progress } from "./kaiten-roadmap.mjs";
 
 test("QA publication requires iOS among Platforms; other lanes still need only the publish flag", () => {
   const ios = 106914, android = 106915;
