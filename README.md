@@ -165,14 +165,18 @@ The three field ids are in `scripts/kaiten-roadmap.mjs` (`PROP`).
 Each app has its own Yandex Metrika counter, its id in `apps.json` as `metrika`. An app
 without one gets neither the snippet nor the footer notice. The snippet in
 `templates/app.html` starts only on `dodobrands.github.io`, so local previews stay out of the
-stats. It records visits, the click and scroll maps, and sessions (Webvisor). Webvisor cannot
-see what a `<canvas>` draws, so `app.js` sends three goals itself:
+stats. It records visits, the click and scroll maps, and sessions (Webvisor). `app.js` also
+sends these JavaScript goals:
 
 | Goal | When | Params |
 |---|---|---|
 | `range` | the range selector changes | `range` — the chosen label |
 | `zoom` | a chart is zoomed, once per chart per page load | `chart` — its title |
 | `outbound` | any link off the site is clicked | `url` |
+| `mascot_click` | each click on the footer mascot, including repeat clicks | — |
+
+To measure mascot use, select the app’s counter and the `mascot_click` goal. Compare goal
+completions (clicks) with visitors who reached the goal (distinct visitors) over the same period.
 
 The counters belong to the work Yandex account. Its OAuth token (`metrika:read` +
 `metrika:write`) is in 1Password, vault **Mobile**, item **Yandex Metrika
