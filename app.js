@@ -773,6 +773,7 @@ function wireMascot() {
   let last = -1;
   let hideTimer;
   mascot.addEventListener("click", async () => {
+    goal("mascot_click");
     const phrases = await loading;
     if (!phrases.length) return;
     let i = Math.floor(Math.random() * phrases.length);
