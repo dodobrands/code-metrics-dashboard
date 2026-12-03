@@ -4,7 +4,7 @@ import Foundation
 // charts.json, writes data/meta.json and data/charts/<id>.json (each chart file
 // holds only the series it draws), and inlines the "updated" date into
 // index.html. Every number in the output is an integer, so values serialize as
-// integers; see README § Data pipeline ("deploy only what's drawn").
+// integers; see docs/build-and-deploy.md#data-pipeline ("deploy only what's drawn").
 
 let DAY_MS: Double = 86_400_000
 
