@@ -4,7 +4,8 @@
 // its hand-written roadmap/index.json, if any, is ignored (see build-roadmap).
 //
 // roadmap/kaiten.json is { "filters": [ { …GET /cards params } ] }. Each filter is
-// passed to Kaiten as is (board_id, lane_id, type_id, tag_ids…), so a project narrows
+// passed to Kaiten (board_id, lane_id, type_id, tag_ids…), except platformId, which
+// matches the card’s Platforms multi-select locally. This lets a project narrow
 // its cards however it needs. Of what the filters return, only cards with "Roadmap:
 // publish" ticked are published, under their "Roadmap: title (EN)" and "Roadmap:
 // description (EN)" (Markdown). Kaiten's column type picks the roadmap column: queue →
@@ -23,7 +24,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const API = process.env.KAITEN_URL;
-export const PROP = { publish: "id_681824", title: "id_681825", description: "id_681826" };
+export const PROP = { publish: "id_681824", title: "id_681825", description: "id_681826", platforms: "id_299126" };
 const PAGE = 100;
 const TITLES = { backlog: "Backlog", progress: "In Progress", done: "Done" };
 
@@ -136,12 +137,17 @@ async function all(token, route, params = {}) {
   }
 }
 
+export function isPublished(card, platformId) {
+  const props = card.properties;
+  return Boolean(props?.[PROP.publish] && (platformId === undefined || props[PROP.platforms]?.includes(platformId)));
+}
+
 export async function pull(dir, token) {
   const config = JSON.parse(await readFile(path.join(dir, "roadmap", "kaiten.json"), "utf8"));
   const seen = new Map();
-  for (const filter of config.filters ?? []) {
+  for (const { platformId, ...filter } of config.filters ?? []) {
     for (const card of await all(token, "/cards", { archived: false, ...filter })) {
-      if (card.properties?.[PROP.publish]) seen.set(card.id, card);
+      if (isPublished(card, platformId)) seen.set(card.id, card);
     }
   }
 
