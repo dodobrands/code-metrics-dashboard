@@ -25,7 +25,7 @@ provenance_api_failures_fatal = false
 # Rule (every tool, no exceptions — codemetrics included): always request "latest" here
 # and let mise.lock pin the exact version. Never hardcode a version in this file;
 # bump with `mise up`, which rewrites the lock. Browser libraries (Chart.js,
-# typopo) are npm dependencies in package.json instead — see README.
+# typopo) are npm dependencies in package.json instead — see CONTRIBUTING.md#dependencies.
 [tools]
 node = "latest"
 swift = "latest"

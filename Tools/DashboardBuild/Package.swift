@@ -1,7 +1,7 @@
 // swift-tools-version:6.0
 import PackageDescription
 
-// Two executables that port the data pipeline scripts (see README § Data pipeline):
+// Two executables that port the data pipeline scripts (see docs/build-and-deploy.md#data-pipeline):
 //   build           — codemetrics dump → data/meta.json + data/charts/<id>.json, and inline
 //                     the "updated" date into index.html.
 //   build-roadmap   — roadmap/*.json → board + dialogs injected into index.html.
