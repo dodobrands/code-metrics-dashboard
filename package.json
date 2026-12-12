@@ -10,6 +10,6 @@
   "dependencies": {
     "chart.js": "^4.6.3",
     "chartjs-plugin-zoom": "^3.0.2",
-    "typopo": "^3.1.0"
+    "typopo": "^3.2.0"
   }
 }
