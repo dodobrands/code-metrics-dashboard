@@ -10,6 +10,7 @@ app; every app lives at `…/<dir>/`, and that is the link to share.
 |---|---|---|
 | Dodo Pizza iOS | `dodobrands/dodo-mobile-ios` | [`dodo-ios/`](https://dodobrands.github.io/code-metrics-dashboard/dodo-ios/) |
 | Drinkit Android | `dodobrands/drinkit-mobile-android` | [`drinkit-android/`](https://dodobrands.github.io/code-metrics-dashboard/drinkit-android/) |
+| Drinkit iOS | `dodobrands/drinkit-mobile-ios` | [`drinkit-ios/`](https://dodobrands.github.io/code-metrics-dashboard/drinkit-ios/) |
 | Dodo Pizza Android | `dodobrands/dodo-mobile-android` | [`dodo-android/`](https://dodobrands.github.io/code-metrics-dashboard/dodo-android/) |
 
 ## Preview locally

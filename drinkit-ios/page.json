@@ -1,0 +1,48 @@
+{
+  "labels": {
+    "UI:SwiftUI": "SwiftUI",
+    "UI:UIKit": "UIKit",
+    "UI:Screens:SwiftUI": "SwiftUI screens",
+    "UI:Screens:UIKit": "View controllers",
+    "Snapshot:Covered": "Covered",
+    "Snapshot:Uncovered": "Not covered",
+    "Snapshot:Backlog": "Not in the catalog yet",
+    "Snapshot:Ignored": "Excluded on purpose",
+    "Snapshot:Screens": "Full screens, not snapshotted",
+    "Colors:LegacyUses": "Uses",
+    "Colors:LegacyFiles": "Files",
+    "KMP:Logic": "Shared logic",
+    "KMP:Presentation": "Shared logic and presentation",
+    "Modules:Total": "Modules",
+    "Async:Functions": "Async functions",
+    "Async:Completions": "Completion handlers",
+    "Tests:Unit": "Unit tests",
+    "Tests:UI": "UI tests",
+    "Screenshot:Baselines": "Reference images",
+    "Unsafe:ForceCast": "as!",
+    "Unsafe:ForceTry": "try!",
+    "Unsafe:FatalError": "fatalError",
+    "Toggles:Total": "All toggles",
+    "Toggles:GrowthBook": "GrowthBook",
+    "Rules:SwiftLint": "SwiftLint rules",
+    "Rules:Project": "Project rules"
+  },
+  "groupNotes": {
+    "UI": "The move from UIKit to SwiftUI, counted as type declarations. Catalog previews and tests are left out.",
+    "Design system": "How much of the component catalog is under snapshot tests, and what is left of the old color palette.",
+    "Architecture": "Features shared with Android through Kotlin Multiplatform, and how the app is split into modules.",
+    "Concurrency": "Which Swift version the code is on, and the groundwork for Swift 6.",
+    "Tests": "Unit and UI tests, and the images the snapshot tests compare against.",
+    "Tech debt": "Suppressed findings, calls that can crash the app, live feature toggles, and the rules that keep the rest in check."
+  },
+  "hero": {
+    "chart": "ui-swiftui-uikit",
+    "noun": "view types",
+    "parts": [
+      {
+        "series": "UI:SwiftUI",
+        "text": "are SwiftUI"
+      }
+    ]
+  }
+}
