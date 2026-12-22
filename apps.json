@@ -38,7 +38,8 @@
     "ogTitle": "iOS Engineering — Drinkit",
     "ogDescription": "SwiftUI adoption, snapshot coverage, Kotlin Multiplatform and live code metrics for the Drinkit iOS app.",
     "lede": "A live look at the",
-    "roadmap": false
+    "roadmap": false,
+    "metrika": 115277463
   },
   {
     "dir": "dodo-android",
