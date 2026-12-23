@@ -1,7 +1,15 @@
-/* A system mono stretched to Martian Mono's letter width, so text keeps its place when the web font arrives. */
+/* Menlo (macOS, iOS) stretched to Martian Mono's letter width, so text keeps its place when the
+   web font arrives. Elsewhere no face matches and the system mono is used as is. */
 @font-face {
   font-family: "Martian Mono Fallback";
-  src: local("Menlo-Regular"), local("Courier New"), local("Droid Sans Mono");
+  font-weight: 100 500;
+  src: local("Menlo-Regular"), local("Menlo Regular");
+  size-adjust: 116.27%;
+}
+@font-face {
+  font-family: "Martian Mono Fallback";
+  font-weight: 600 900;
+  src: local("Menlo-Bold"), local("Menlo Bold");
   size-adjust: 116.27%;
 }
 

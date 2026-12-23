@@ -782,4 +782,7 @@ wireMascot();
 // the async render, so it doesn't reflow when the charts arrive. Hero and
 // sections are typographed inside main() at insertion time.
 typographize(document.body);
-main().catch((e) => { document.getElementById("app").textContent = `Failed to load metrics: ${e}`; });
+main().catch((e) => {
+  document.getElementById("app").textContent = `Failed to load metrics: ${e}`;
+  if (rangeSelect) rangeSelect.disabled = true;
+});
