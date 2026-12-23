@@ -170,6 +170,19 @@
     "latest": true
   },
   {
+    "id": "tests-flaky",
+    "group": "Tests",
+    "title": "Flaky tests",
+    "note": "tests CI caught both failing and passing on the same code, and how many of them are fixed",
+    "kind": "line",
+    "series": [
+      "Tests:FlakyFound",
+      "Tests:FlakyFixed"
+    ],
+    "selfBounds": true,
+    "latest": true
+  },
+  {
     "id": "debt-suppressions",
     "group": "Tech debt",
     "title": "Suppressions and deprecations",
@@ -203,6 +216,18 @@
     "series": [
       "Toggles:Total",
       "Toggles:GrowthBook"
+    ],
+    "latest": true
+  },
+  {
+    "id": "debt-toggle-turnover",
+    "group": "Tech debt",
+    "title": "Toggles added and removed",
+    "note": "every toggle ever declared in the current registry, and those already removed",
+    "kind": "line",
+    "series": [
+      "Toggles:Added",
+      "Toggles:Removed"
     ],
     "latest": true
   },
