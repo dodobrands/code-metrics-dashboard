@@ -28,6 +28,20 @@
     "metrika": 114223578
   },
   {
+    "dir": "drinkit-ios",
+    "repo": "dodobrands/drinkit-mobile-ios",
+    "name": "Drinkit iOS",
+    "eyebrow": "Drinkit · iOS",
+    "heading": "iOS Engineering",
+    "title": "Drinkit iOS—Engineering",
+    "description": "Engineering hub for the Drinkit iOS app — a live view of SwiftUI adoption, snapshot coverage, Kotlin Multiplatform, tests and code quality.",
+    "ogTitle": "iOS Engineering — Drinkit",
+    "ogDescription": "SwiftUI adoption, snapshot coverage, Kotlin Multiplatform and live code metrics for the Drinkit iOS app.",
+    "lede": "A live look at the",
+    "roadmap": false,
+    "metrika": 115277463
+  },
+  {
     "dir": "dodo-android",
     "repo": "dodobrands/dodo-mobile-android",
     "name": "Dodo Android",

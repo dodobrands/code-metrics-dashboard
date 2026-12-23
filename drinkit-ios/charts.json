@@ -1,0 +1,246 @@
+[
+  {
+    "id": "ui-swiftui-uikit",
+    "group": "UI",
+    "title": "SwiftUI vs UIKit",
+    "note": "share of view types in app code: SwiftUI views vs UIKit views and view controllers",
+    "kind": "share",
+    "series": [
+      "UI:SwiftUI",
+      "UI:UIKit"
+    ],
+    "latest": true
+  },
+  {
+    "id": "ui-types",
+    "group": "UI",
+    "title": "View types",
+    "note": "the same types as counts",
+    "kind": "line",
+    "series": [
+      "UI:SwiftUI",
+      "UI:UIKit"
+    ],
+    "latest": true
+  },
+  {
+    "id": "ui-screens",
+    "group": "UI",
+    "title": "Screens",
+    "note": "SwiftUI views named *Screen vs view controllers that are screens, without containers and wrappers",
+    "kind": "line",
+    "series": [
+      "UI:Screens:SwiftUI",
+      "UI:Screens:UIKit"
+    ],
+    "latest": true
+  },
+  {
+    "id": "ui-interface-builder",
+    "group": "UI",
+    "title": "Interface Builder files",
+    "kind": "line",
+    "series": [
+      "storyboard",
+      "xib"
+    ],
+    "latest": true,
+    "note": "the launch screen is left out"
+  },
+  {
+    "id": "ds-snapshot-coverage",
+    "group": "Design system",
+    "title": "Snapshot coverage",
+    "note": "UI components, by whether a snapshot test renders them; full screens and components excluded on purpose are left out",
+    "kind": "share",
+    "series": [
+      "Snapshot:Covered",
+      "Snapshot:Uncovered",
+      "Snapshot:Backlog"
+    ],
+    "selfBounds": true,
+    "latest": true
+  },
+  {
+    "id": "ds-legacy-colors",
+    "group": "Design system",
+    "title": "Legacy palette",
+    "note": "uses of the old colors still allowed outside the design system, and the files they are in",
+    "kind": "line",
+    "series": [
+      "Colors:LegacyUses",
+      "Colors:LegacyFiles"
+    ],
+    "selfBounds": true,
+    "latest": true
+  },
+  {
+    "id": "arch-kmp",
+    "group": "Architecture",
+    "title": "Kotlin Multiplatform features",
+    "note": "shared feature modules the app uses, each at its deepest level",
+    "kind": "line",
+    "series": [
+      "KMP:Logic",
+      "KMP:Presentation"
+    ],
+    "latest": true
+  },
+  {
+    "id": "arch-modules",
+    "group": "Architecture",
+    "title": "Modules",
+    "note": "Swift packages, then Tuist targets; the app and test targets are left out",
+    "kind": "line",
+    "series": [
+      "Modules:Total"
+    ],
+    "latest": true
+  },
+  {
+    "id": "arch-code-share",
+    "group": "Architecture",
+    "title": "Code in modules",
+    "note": "share of Swift lines in modules vs the app target, tests left out",
+    "kind": "share",
+    "series": [
+      "Code:Modules",
+      "Code:App"
+    ],
+    "latest": true
+  },
+  {
+    "id": "concurrency-swift-version",
+    "group": "Concurrency",
+    "title": "Swift version",
+    "note": "share of modules by Swift language version, the app included; the move to Tuist in June 2026 put every module back on Swift 5",
+    "kind": "versions",
+    "series": [
+      "SWIFT_VERSION"
+    ]
+  },
+  {
+    "id": "concurrency-async",
+    "group": "Concurrency",
+    "title": "Async functions vs completion handlers",
+    "note": "async function declarations vs lines that declare a completion or callback closure",
+    "kind": "line",
+    "series": [
+      "Async:Functions",
+      "Async:Completions"
+    ],
+    "latest": true
+  },
+  {
+    "id": "concurrency-markers",
+    "group": "Concurrency",
+    "title": "Swift 6 concurrency markers",
+    "note": "places that bypass or postpone isolation checks",
+    "kind": "line",
+    "series": [
+      "@unchecked Sendable",
+      "nonisolated(unsafe)",
+      "@preconcurrency",
+      "MainActor.run",
+      "MainActor.assumeIsolated"
+    ],
+    "latest": true
+  },
+  {
+    "id": "tests-functions",
+    "group": "Tests",
+    "title": "Unit and UI tests",
+    "note": "test functions; a parameterized test counts once",
+    "kind": "line",
+    "series": [
+      "Tests:Unit",
+      "Tests:UI"
+    ],
+    "latest": true
+  },
+  {
+    "id": "tests-snapshot-images",
+    "group": "Tests",
+    "title": "Snapshot images",
+    "note": "reference images in the repository",
+    "kind": "line",
+    "series": [
+      "Screenshot:Baselines"
+    ],
+    "latest": true
+  },
+  {
+    "id": "tests-flaky",
+    "group": "Tests",
+    "title": "Flaky tests",
+    "note": "tests CI caught both failing and passing on the same code, and how many of them are fixed",
+    "kind": "line",
+    "series": [
+      "Tests:FlakyFound",
+      "Tests:FlakyFixed"
+    ],
+    "selfBounds": true,
+    "latest": true
+  },
+  {
+    "id": "debt-suppressions",
+    "group": "Tech debt",
+    "title": "Suppressions and deprecations",
+    "kind": "line",
+    "series": [
+      "periphery:ignore",
+      "swiftlint:disable",
+      "@available deprecated"
+    ],
+    "latest": true
+  },
+  {
+    "id": "debt-crash-prone",
+    "group": "Tech debt",
+    "title": "Crash-prone calls",
+    "note": "as!, try!, fatalError and preconditionFailure in app code",
+    "kind": "line",
+    "series": [
+      "Unsafe:ForceCast",
+      "Unsafe:ForceTry",
+      "Unsafe:FatalError"
+    ],
+    "latest": true
+  },
+  {
+    "id": "debt-toggles",
+    "group": "Tech debt",
+    "title": "Feature toggles",
+    "note": "toggles declared in code, and those served by GrowthBook",
+    "kind": "line",
+    "series": [
+      "Toggles:Total",
+      "Toggles:GrowthBook"
+    ],
+    "latest": true
+  },
+  {
+    "id": "debt-toggle-turnover",
+    "group": "Tech debt",
+    "title": "Toggles added and removed",
+    "note": "every toggle ever declared in the current registry, and those already removed",
+    "kind": "line",
+    "series": [
+      "Toggles:Added",
+      "Toggles:Removed"
+    ],
+    "latest": true
+  },
+  {
+    "id": "debt-rules",
+    "group": "Tech debt",
+    "title": "Rules enforced",
+    "note": "SwiftLint rules enabled explicitly, and our own static-analysis rules",
+    "kind": "line",
+    "series": [
+      "Rules:SwiftLint",
+      "Rules:Project"
+    ],
+    "latest": true
+  }
+]
