@@ -55,7 +55,7 @@ async function targets() {
   return list;
 }
 
-// Only what lands in a text node. title/description/og* become attribute values and the
+// Only what lands in a text node (brand and platform also name the switcher links). title/description/og* become attribute values and the
 // <title>, which the HTML pass never typographed either — and the og tags must stay
 // byte-identical to what is already shared.
 const APP_TEXT = ["brand", "platform", "lede"];

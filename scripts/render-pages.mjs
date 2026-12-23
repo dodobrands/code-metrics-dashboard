@@ -27,7 +27,9 @@ export function navHtml(apps, current) {
   const brands = new Map();
   for (const { dir, brand, platform } of apps) {
     const here = dir === current.dir ? ' aria-current="page"' : "";
-    const link = `<li><a href="../${dir}/" aria-label="${platform}, ${brand}"${here}>${platform}</a></li>`;
+    // apps.json holds HTML text, so only a quote can break the attribute.
+    const label = `${platform}, ${brand}`.replaceAll('"', "&quot;");
+    const link = `<li><a href="../${dir}/" aria-label="${label}"${here}>${platform}</a></li>`;
     brands.set(brand, (brands.get(brand) ?? "") + link);
   }
   const groups = [...brands].map(([brand, links]) => `<li><b>${brand}</b><ul>${links}</ul></li>`);

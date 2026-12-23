@@ -154,6 +154,7 @@ test("the switcher puts each brand's platforms in one group, whatever the order 
   const html = navHtml(apps, apps[0]);
   assert.equal((html.match(/<b>/g) ?? []).length, 2);
   assert.match(html, /<b>One<\/b><ul><li><a href="\.\.\/a\/"[^>]*>iOS<\/a><\/li><li><a href="\.\.\/c\/"[^>]*>Android<\/a><\/li><\/ul>/);
+  assert.match(navHtml([{ dir: "q", brand: 'A "B"', platform: "iOS" }], apps[0]), /aria-label="iOS, A &quot;B&quot;"/);
 });
 
 test("slice 3: both real pages carry both apps in the switcher, and the Android page is its own", async () => {

@@ -382,13 +382,14 @@ details.modules[open] > summary { margin-bottom: 6px; }
 /* App switcher: links, so a page can be shared and opened in a new tab. */
 #controls .apps ul {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--sp-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-#controls .apps > ul { flex-direction: column; }
+#controls .apps > ul { flex-flow: column; }
 #controls .apps > ul > li { display: flex; align-items: center; gap: var(--sp-3); }
 #controls .apps b { min-width: 7.5em; }
 
