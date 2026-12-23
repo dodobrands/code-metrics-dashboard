@@ -27,7 +27,7 @@
     "id": "ui-screens",
     "group": "UI",
     "title": "Screens",
-    "note": "SwiftUI views named *Screen vs view controllers",
+    "note": "SwiftUI views named *Screen vs view controllers that are screens, without containers and wrappers",
     "kind": "line",
     "series": [
       "UI:Screens:SwiftUI",
@@ -44,20 +44,19 @@
       "storyboard",
       "xib"
     ],
-    "latest": true
+    "latest": true,
+    "note": "the launch screen is left out"
   },
   {
     "id": "ds-snapshot-coverage",
     "group": "Design system",
     "title": "Snapshot coverage",
-    "note": "views the component catalog tracks, by whether a snapshot test renders them",
+    "note": "UI components, by whether a snapshot test renders them; full screens and components excluded on purpose are left out",
     "kind": "share",
     "series": [
       "Snapshot:Covered",
       "Snapshot:Uncovered",
-      "Snapshot:Backlog",
-      "Snapshot:Ignored",
-      "Snapshot:Screens"
+      "Snapshot:Backlog"
     ],
     "selfBounds": true,
     "latest": true
@@ -95,6 +94,18 @@
     "kind": "line",
     "series": [
       "Modules:Total"
+    ],
+    "latest": true
+  },
+  {
+    "id": "arch-code-share",
+    "group": "Architecture",
+    "title": "Code in modules",
+    "note": "share of Swift lines in modules vs the app target, tests left out",
+    "kind": "share",
+    "series": [
+      "Code:Modules",
+      "Code:App"
     ],
     "latest": true
   },
