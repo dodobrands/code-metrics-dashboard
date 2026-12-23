@@ -38,7 +38,7 @@
 /* iOS-style continuous corners where supported; falls back to normal rounding. */
 :where(*) { corner-shape: superellipse(1.8); }
 
-/* Below 1024px the app switcher sits in the page flow and only the range stays pinned:
+/* On touch screens and below 1024px the app switcher sits in the page flow and only the range stays pinned:
    a pinned switcher would run off a phone's left edge, where no scroll reaches it. */
 html { scroll-padding-top: 52px; } /* keeps a focused element clear of the pinned bar */
 
@@ -412,7 +412,7 @@ details.modules[open] > summary { margin-bottom: 6px; }
 }
 
 /* shortcut: 1024px fits two brands with two platforms each; re-measure against the header when adding an app. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (pointer: fine) {
   #controls {
     position: fixed;
     top: var(--sp-2);
