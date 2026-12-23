@@ -22,14 +22,12 @@ export const SITE = "https://dodobrands.github.io/code-metrics-dashboard/";
 const DODO_MASCOT = '      <button id="mascot" class="egg-mascot" type="button" aria-label="Dodo">🦤</button>';
 const ROOT = path.resolve(import.meta.dirname, "..");
 
-// One group per brand, one link per platform; both come from the "Brand · Platform" eyebrow.
+// One group per brand, one link per platform.
 export function navHtml(apps, current) {
   const brands = new Map();
-  for (const app of apps) {
-    const [brand, platform, ...rest] = app.eyebrow.split(" · ");
-    if (!brand || !platform || rest.length) throw new Error(`${app.dir}: eyebrow must read "Brand · Platform", got "${app.eyebrow}"`);
-    const here = app.dir === current.dir ? ' aria-current="page"' : "";
-    const link = `<li><a href="../${app.dir}/" aria-label="${platform}, ${brand}"${here}>${platform}</a></li>`;
+  for (const { dir, brand, platform } of apps) {
+    const here = dir === current.dir ? ' aria-current="page"' : "";
+    const link = `<li><a href="../${dir}/" aria-label="${platform}, ${brand}"${here}>${platform}</a></li>`;
     brands.set(brand, (brands.get(brand) ?? "") + link);
   }
   const groups = [...brands].map(([brand, links]) => `<li><b>${brand}</b><ul>${links}</ul></li>`);

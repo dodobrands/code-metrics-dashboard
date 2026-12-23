@@ -16,9 +16,8 @@ const FIXTURE = [
   {
     dir: "alpha",
     repo: "org/alpha-app",
-    name: "Alpha",
-    eyebrow: "Org · Alpha",
-    heading: "Alpha Engineering",
+    brand: "Org",
+    platform: "Alpha",
     title: "Alpha—Engineering",
     description: "Alpha description.",
     ogTitle: "Alpha Engineering — Org",
@@ -29,9 +28,8 @@ const FIXTURE = [
   {
     dir: "beta",
     repo: "org/beta-app",
-    name: "Beta",
-    eyebrow: "Org · Beta",
-    heading: "Beta Engineering",
+    brand: "Org",
+    platform: "Beta",
     title: "Beta—Engineering",
     description: "Beta description.",
     ogTitle: "Beta Engineering — Org",
@@ -76,7 +74,7 @@ test("AC-1 root redirects to the first app in three ways plus a visible link", a
   assert.match(root, /<link rel="canonical" href="alpha\/">/);
   assert.match(root, /<meta http-equiv="refresh" content="0; url=alpha\/">/);
   assert.match(root, /location\.replace\(`alpha\//);
-  assert.match(root, /<a href="alpha\/">Alpha<\/a>/);
+  assert.match(root, /<a href="alpha\/">Org Alpha<\/a>/);
 });
 
 test("AC-2 root keeps the first app's og tags as published before the layout change", async () => {
@@ -152,11 +150,10 @@ test("AC-4 page.json is announced to the page only for the app that has one", as
 });
 
 test("the switcher puts each brand's platforms in one group, whatever the order in apps.json", () => {
-  const apps = [["a", "One · iOS"], ["b", "Two · iOS"], ["c", "One · Android"]].map(([dir, eyebrow]) => ({ dir, eyebrow }));
+  const apps = [["a", "One", "iOS"], ["b", "Two", "iOS"], ["c", "One", "Android"]].map(([dir, brand, platform]) => ({ dir, brand, platform }));
   const html = navHtml(apps, apps[0]);
   assert.equal((html.match(/<b>/g) ?? []).length, 2);
   assert.match(html, /<b>One<\/b><ul><li><a href="\.\.\/a\/"[^>]*>iOS<\/a><\/li><li><a href="\.\.\/c\/"[^>]*>Android<\/a><\/li><\/ul>/);
-  assert.throws(() => navHtml([{ dir: "x", eyebrow: "Solo" }], { dir: "x" }), /x: eyebrow must read/);
 });
 
 test("slice 3: both real pages carry both apps in the switcher, and the Android page is its own", async () => {

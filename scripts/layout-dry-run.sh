@@ -22,13 +22,13 @@ rsync -a --exclude .git --exclude node_modules --exclude .build . "$SITE/"
 # gamma takes its roadmap from Kaiten — which this run can't reach, so it must be hidden.
 cat >"$SITE/apps.json" <<'EOF'
 [
-  { "dir": "alpha", "repo": "org/alpha-app", "name": "Alpha", "eyebrow": "Org · Alpha", "heading": "Alpha Engineering",
+  { "dir": "alpha", "repo": "org/alpha-app", "brand": "Org", "platform": "Alpha",
     "title": "Alpha—Engineering", "description": "Alpha.", "ogTitle": "Alpha — Org", "ogDescription": "Alpha.",
     "lede": "A live look at the", "roadmap": true },
-  { "dir": "beta", "repo": "org/beta-app", "name": "Beta", "eyebrow": "Org · Beta", "heading": "Beta Engineering",
+  { "dir": "beta", "repo": "org/beta-app", "brand": "Org", "platform": "Beta",
     "title": "Beta—Engineering", "description": "Beta.", "ogTitle": "Beta — Org", "ogDescription": "Beta.",
     "lede": "A live look at the", "roadmap": false },
-  { "dir": "gamma", "repo": "org/gamma-app", "name": "Gamma", "eyebrow": "Org · Gamma", "heading": "Gamma Engineering",
+  { "dir": "gamma", "repo": "org/gamma-app", "brand": "Org", "platform": "Gamma",
     "title": "Gamma—Engineering", "description": "Gamma.", "ogTitle": "Gamma — Org", "ogDescription": "Gamma.",
     "lede": "A live look at the", "roadmap": true }
 ]

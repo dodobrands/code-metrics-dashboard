@@ -2,9 +2,9 @@
 
 1. Make sure the app's repository already writes to `code-metrics` under its `owner/name` — the
    dashboard reads with one shared token and needs no new secret.
-2. Add an entry to `apps.json`: `dir`, `repo`, `name`, `eyebrow`, `heading`, `title`,
+2. Add an entry to `apps.json`: `dir`, `repo`, `brand`, `platform`, `title`,
    `description`, `ogTitle`, `ogDescription`, `lede`, `roadmap`, and `metrika` (a separate counter for this app and platform).
-   Write `eyebrow` as `Brand · Platform`: the app switcher groups links by brand, and the build fails on any other format.
+   `brand` and `platform` make the page heading and place the link in the app switcher.
    After a new entry, check at 1024px that the pinned switcher does not cover the header.
    Match the goals and settings on the other counters before publishing; see [Align the counters](analytics.md#align-the-counters).
 3. Create `<dir>/charts.json`. Keep the chart rules the existing specs follow: one unit per

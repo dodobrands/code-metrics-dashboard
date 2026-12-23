@@ -58,7 +58,7 @@ async function targets() {
 // Only what lands in a text node. title/description/og* become attribute values and the
 // <title>, which the HTML pass never typographed either — and the og tags must stay
 // byte-identical to what is already shared.
-const APP_TEXT = ["name", "eyebrow", "heading", "lede"];
+const APP_TEXT = ["brand", "platform", "lede"];
 
 function fixed(kind, raw) {
   if (kind === "html") return typoHtml(raw);
