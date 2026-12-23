@@ -1,3 +1,10 @@
+/* A system mono stretched to Martian Mono's letter width, so text keeps its place when the web font arrives. */
+@font-face {
+  font-family: "Martian Mono Fallback";
+  src: local("Menlo"), local("Courier New"), local("Droid Sans Mono");
+  size-adjust: 116.5%;
+}
+
 :root {
   color-scheme: light dark;
   --bg: #fbfbfa;
@@ -7,7 +14,7 @@
   --text: #191c22;
   --muted: #697180;
   --accent: #f05138; /* Swift orange */
-  --mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --mono: "Martian Mono", "Martian Mono Fallback", ui-monospace, "SF Mono", Menlo, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Spacing scale (4px base) — the ONLY source of every margin / padding / gap.

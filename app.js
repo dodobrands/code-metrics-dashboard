@@ -640,6 +640,10 @@ function versionsChart(canvas, spec, byName, bounds) {
 const DAY = 864e5;
 
 function applyAxisWindow(options, range) {
+  if (range.shared) {
+    Object.assign(options.scales.x, { min: range.min, max: range.max });
+    return;
+  }
   const limits = options.plugins.zoom?.limits?.x;
   // Keep a young series on its own axis when a longer range or All time is selected.
   const start = Math.max(range.min, limits?.min ?? range.min);
@@ -649,23 +653,27 @@ function applyAxisWindow(options, range) {
 
 // The options are in the page template, each worth its number of days (All time: none).
 // Filled from here, the select would widen after load and shift the app switcher.
-function rangePicker(bounds) {
-  const sel = document.getElementById("rangepick");
-  if (!sel) return;
+// `sharedRange` puts every chart on the picked dates instead of its own first and last point.
+const rangeSelect = document.getElementById("rangepick");
+// Listens from the start, so a range picked before the data comes is counted too.
+rangeSelect?.addEventListener("change", () => {
+  // Plain spaces: typography adds no-break ones, which would split a label in the reports.
+  goal("range", { range: rangeSelect.selectedOptions[0].label.replaceAll("\u00a0", " ") });
+});
+
+function rangePicker(bounds, sharedRange) {
+  if (!rangeSelect) return;
   const apply = () => {
-    const min = sel.value ? Math.max(bounds.min, bounds.max - sel.value * DAY) : bounds.min;
-    axisWindow = { min, max: bounds.max };
+    const days = Number(rangeSelect.value);
+    const min = days ? Math.max(bounds.min, bounds.max - days * DAY) : bounds.min;
+    axisWindow = { min, max: bounds.max, shared: Boolean(sharedRange && days) };
     for (const c of charts) {
       applyAxisWindow(c.options, axisWindow);
       c.update("none");
     }
   };
-  sel.onchange = () => {
-    apply();
-    // Plain spaces: typography adds no-break ones, which would split a label in the reports.
-    goal("range", { range: sel.selectedOptions[0].label.replaceAll("\u00a0", " ") });
-  };
-  if (sel.value) apply(); // picked before the data came
+  rangeSelect.addEventListener("change", apply);
+  if (rangeSelect.value) apply(); // picked before the data came
 }
 
 // -----------------------------------------------------------------------------
@@ -727,7 +735,7 @@ async function main() {
   // Typography the sections in the same synchronous task as the render, so the
   // text is final before paint — no reflow once the charts come in.
   typographize(app);
-  rangePicker(bounds);
+  rangePicker(bounds, page.sharedRange);
 }
 
 // --- roadmap modals (board + per-task dialogs are built into index.html at
