@@ -638,16 +638,7 @@ function versionsChart(canvas, spec, byName, bounds) {
 // --- date-range picker --------------------------------------------------------
 
 const DAY = 864e5;
-const RANGES = [
-  { label: "All time", ms: null },
-  { label: "Last 5 years", ms: 5 * 365 * DAY },
-  { label: "Last 3 years", ms: 3 * 365 * DAY },
-  { label: "Last year", ms: 365 * DAY },
-  { label: "Last 6 months", ms: 182 * DAY },
-  { label: "Last 3 months", ms: 91 * DAY },
-  { label: "Last month", ms: 30 * DAY },
-  { label: "Last week", ms: 7 * DAY },
-];
+
 function applyAxisWindow(options, range) {
   if (range.shared) {
     Object.assign(options.scales.x, { min: range.min, max: range.max });
@@ -660,32 +651,26 @@ function applyAxisWindow(options, range) {
   Object.assign(options.scales.x, start < end ? { min: start, max: end } : range);
 }
 
-function rangePicker(bounds, defaultRangeDays) {
-  const sel = document.getElementById("rangepick");
-  if (!sel) return;
-  for (const r of RANGES) {
-    const o = document.createElement("option");
-    o.textContent = r.label;
-    sel.appendChild(o);
-  }
-  const apply = () => {
-    const r = RANGES[sel.selectedIndex];
-    const min = r.ms == null ? bounds.min : Math.max(bounds.min, bounds.max - r.ms);
-    axisWindow = { min, max: bounds.max, shared: Boolean(defaultRangeDays && r.ms) };
+// The options are in the page template, each worth its number of days (All time: none).
+// Filled from here, the select would widen after load and shift the app switcher.
+// `sharedRange` puts every chart on the picked dates instead of its own first and last point.
+const rangeSelect = document.getElementById("rangepick");
+
+function rangePicker(bounds, sharedRange) {
+  if (!rangeSelect) return;
+  const pick = () => {
+    const days = Number(rangeSelect.value);
+    const min = days ? Math.max(bounds.min, bounds.max - days * DAY) : bounds.min;
+    axisWindow = { min, max: bounds.max, shared: Boolean(sharedRange && days) };
     for (const c of charts) {
       applyAxisWindow(c.options, axisWindow);
       c.update("none");
     }
+    // Plain spaces: typography adds no-break ones, which would split a label in the reports.
+    goal("range", { range: rangeSelect.selectedOptions[0].label.replaceAll("\u00a0", " ") });
   };
-  sel.onchange = () => {
-    apply();
-    goal("range", { range: RANGES[sel.selectedIndex].label });
-  };
-  const index = RANGES.findIndex((r) => r.ms === defaultRangeDays * DAY);
-  if (index >= 0) {
-    sel.selectedIndex = index;
-    apply();
-  }
+  rangeSelect.addEventListener("change", pick);
+  if (rangeSelect.value) pick(); // picked before the data came
 }
 
 // -----------------------------------------------------------------------------
@@ -747,7 +732,7 @@ async function main() {
   // Typography the sections in the same synchronous task as the render, so the
   // text is final before paint — no reflow once the charts come in.
   typographize(app);
-  rangePicker(bounds, page.defaultRangeDays);
+  rangePicker(bounds, page.sharedRange);
 }
 
 // --- roadmap modals (board + per-task dialogs are built into index.html at
@@ -794,4 +779,7 @@ wireMascot();
 // the async render, so it doesn't reflow when the charts arrive. Hero and
 // sections are typographed inside main() at insertion time.
 typographize(document.body);
-main().catch((e) => { document.getElementById("app").textContent = `Failed to load metrics: ${e}`; });
+main().catch((e) => {
+  document.getElementById("app").textContent = `Failed to load metrics: ${e}`;
+  if (rangeSelect) rangeSelect.disabled = true;
+});
