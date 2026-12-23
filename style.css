@@ -1,8 +1,8 @@
 /* A system mono stretched to Martian Mono's letter width, so text keeps its place when the web font arrives. */
 @font-face {
   font-family: "Martian Mono Fallback";
-  src: local("Menlo"), local("Courier New"), local("Droid Sans Mono");
-  size-adjust: 116.5%;
+  src: local("Menlo-Regular"), local("Courier New"), local("Droid Sans Mono");
+  size-adjust: 116.27%;
 }
 
 :root {
