@@ -122,7 +122,9 @@ test("AC-6 the controls bar carries a link switcher with aria-current on the cur
     assert.equal((bar.match(/aria-current="page"/g) ?? []).length, 1);
     assert.match(bar, new RegExp(`<a href="\\.\\./${current}/" [^>]*aria-current="page">`));
     assert.doesNotMatch(bar.match(/<nav[\s\S]*?<\/nav>/)[0], /<select/);
-    assert.match(bar, /<label>Range <select id="rangepick" autocomplete="off" translate="no"><option value="">All time<\/option><option value="1825">/);
+    assert.match(bar, /<label>Range <select id="rangepick" autocomplete="off" translate="no">/);
+    const options = [...bar.matchAll(/<option value="(\d*)">([^<]*)</g)].map(([, days, label]) => `${days} ${label.replaceAll("\u00a0", " ")}`);
+    assert.deepEqual(options, [" All time", "1825 Last 5 years", "1095 Last 3 years", "365 Last year", "182 Last 6 months", "91 Last 3 months", "30 Last month", "7 Last week"]);
   }
 });
 

@@ -655,15 +655,10 @@ function applyAxisWindow(options, range) {
 // Filled from here, the select would widen after load and shift the app switcher.
 // `sharedRange` puts every chart on the picked dates instead of its own first and last point.
 const rangeSelect = document.getElementById("rangepick");
-// Listens from the start, so a range picked before the data comes is counted too.
-rangeSelect?.addEventListener("change", () => {
-  // Plain spaces: typography adds no-break ones, which would split a label in the reports.
-  goal("range", { range: rangeSelect.selectedOptions[0].label.replaceAll("\u00a0", " ") });
-});
 
 function rangePicker(bounds, sharedRange) {
   if (!rangeSelect) return;
-  const apply = () => {
+  const pick = () => {
     const days = Number(rangeSelect.value);
     const min = days ? Math.max(bounds.min, bounds.max - days * DAY) : bounds.min;
     axisWindow = { min, max: bounds.max, shared: Boolean(sharedRange && days) };
@@ -671,9 +666,11 @@ function rangePicker(bounds, sharedRange) {
       applyAxisWindow(c.options, axisWindow);
       c.update("none");
     }
+    // Plain spaces: typography adds no-break ones, which would split a label in the reports.
+    goal("range", { range: rangeSelect.selectedOptions[0].label.replaceAll("\u00a0", " ") });
   };
-  rangeSelect.addEventListener("change", apply);
-  if (rangeSelect.value) apply(); // picked before the data came
+  rangeSelect.addEventListener("change", pick);
+  if (rangeSelect.value) pick(); // picked before the data came
 }
 
 // -----------------------------------------------------------------------------

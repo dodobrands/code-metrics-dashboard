@@ -5,12 +5,14 @@
   font-weight: 100 500;
   src: local("Menlo-Regular"), local("Menlo Regular");
   size-adjust: 116.27%;
+  unicode-range: U+0000-00FF, U+2000-206F; /* text only: symbols the web font lacks stay with the system mono */
 }
 @font-face {
   font-family: "Martian Mono Fallback";
   font-weight: 600 900;
   src: local("Menlo-Bold"), local("Menlo Bold");
   size-adjust: 116.27%;
+  unicode-range: U+0000-00FF, U+2000-206F; /* text only: symbols the web font lacks stay with the system mono */
 }
 
 :root {
@@ -81,6 +83,7 @@ html { scroll-padding-top: 52px; } /* keeps a focused element clear of the pinne
 #controls select {
   font-family: var(--mono);
   font-size: 11px;
+  height: 25px; /* fixed, or it follows the fallback font until the web font arrives */
   color: var(--text);
   background: var(--panel);
   border: 1px solid var(--border);
