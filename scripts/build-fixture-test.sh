@@ -177,7 +177,7 @@ ln -s "$ROOT/node_modules" "$TMP/site/node_modules"
 mkdir -p "$TMP/site/alpha"
 echo '[]' >"$TMP/site/alpha/charts.json"
 cat >"$TMP/site/apps.json" <<'EOF'
-[ { "dir": "alpha", "repo": "org/alpha", "name": "Alpha", "eyebrow": "Org · Alpha", "heading": "Alpha", "title": "Alpha",
+[ { "dir": "alpha", "repo": "org/alpha", "brand": "Org", "platform": "Alpha", "title": "Alpha",
     "description": "Alpha.", "ogTitle": "Alpha", "ogDescription": "Alpha.", "lede": "A look at the", "roadmap": false } ]
 EOF
 # Baseline first: the fixture apps.json is canonicalised by --fix, so that the only

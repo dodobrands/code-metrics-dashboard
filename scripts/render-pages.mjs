@@ -22,12 +22,18 @@ export const SITE = "https://dodobrands.github.io/code-metrics-dashboard/";
 const DODO_MASCOT = '      <button id="mascot" class="egg-mascot" type="button" aria-label="Dodo">🦤</button>';
 const ROOT = path.resolve(import.meta.dirname, "..");
 
+// One group per brand, one link per platform.
 export function navHtml(apps, current) {
-  const links = apps.map((app) => {
-    const here = app.dir === current.dir ? ' aria-current="page"' : "";
-    return `<a href="../${app.dir}/"${here}>${app.name}</a>`;
-  });
-  return `<nav class="apps" aria-label="App">${links.join("")}</nav>`;
+  const brands = new Map();
+  for (const { dir, brand, platform } of apps) {
+    const here = dir === current.dir ? ' aria-current="page"' : "";
+    // apps.json holds HTML text, so only a quote can break the attribute.
+    const label = `${platform}, ${brand}`.replaceAll('"', "&quot;");
+    const link = `<li><a href="../${dir}/" aria-label="${label}"${here}>${platform}</a></li>`;
+    brands.set(brand, (brands.get(brand) ?? "") + link);
+  }
+  const groups = [...brands].map(([brand, links]) => `<li><b>${brand}</b><ul>${links}</ul></li>`);
+  return `<nav class="apps" aria-label="App"><ul>${groups.join("")}</ul></nav>`;
 }
 
 // <!--if:flag-->…<!--endif:flag--> keeps the block when the app has the flag, drops it otherwise.
