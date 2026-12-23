@@ -662,7 +662,8 @@ function rangePicker(bounds) {
   };
   sel.onchange = () => {
     apply();
-    goal("range", { range: sel.selectedOptions[0].label });
+    // Plain spaces: typography adds no-break ones, which would split a label in the reports.
+    goal("range", { range: sel.selectedOptions[0].label.replaceAll("\u00a0", " ") });
   };
   if (sel.value) apply(); // picked before the data came
 }
