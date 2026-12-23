@@ -7,7 +7,7 @@ sends these JavaScript goals:
 
 | Goal | When | Params |
 |---|---|---|
-| `range` | the range selector changes | `range` — the chosen label |
+| `range` | the charts switch to a picked range; a pick made while they load is sent once they appear, and not at all if loading fails | `range` — the chosen label |
 | `zoom` | a chart is zoomed, once per chart per page load | `chart` — its title |
 | `outbound` | any link off the site is clicked | `url` |
 | `mascot_click` | each click on the footer mascot, including repeat clicks | — |

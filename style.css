@@ -83,7 +83,7 @@ html { scroll-padding-top: 52px; } /* keeps a focused element clear of the pinne
 #controls select {
   font-family: var(--mono);
   font-size: 11px;
-  height: 25px; /* fixed, or it follows the fallback font until the web font arrives */
+  height: 2.2727em; /* 25px; without it the height follows the fallback font until the web font arrives */
   color: var(--text);
   background: var(--panel);
   border: 1px solid var(--border);
