@@ -638,21 +638,8 @@ function versionsChart(canvas, spec, byName, bounds) {
 // --- date-range picker --------------------------------------------------------
 
 const DAY = 864e5;
-const RANGES = [
-  { label: "All time", ms: null },
-  { label: "Last 5 years", ms: 5 * 365 * DAY },
-  { label: "Last 3 years", ms: 3 * 365 * DAY },
-  { label: "Last year", ms: 365 * DAY },
-  { label: "Last 6 months", ms: 182 * DAY },
-  { label: "Last 3 months", ms: 91 * DAY },
-  { label: "Last month", ms: 30 * DAY },
-  { label: "Last week", ms: 7 * DAY },
-];
+
 function applyAxisWindow(options, range) {
-  if (range.shared) {
-    Object.assign(options.scales.x, { min: range.min, max: range.max });
-    return;
-  }
   const limits = options.plugins.zoom?.limits?.x;
   // Keep a young series on its own axis when a longer range or All time is selected.
   const start = Math.max(range.min, limits?.min ?? range.min);
@@ -660,18 +647,14 @@ function applyAxisWindow(options, range) {
   Object.assign(options.scales.x, start < end ? { min: start, max: end } : range);
 }
 
-function rangePicker(bounds, defaultRangeDays) {
+// The options are in the page template, each worth its number of days (All time: none).
+// Filled from here, the select would widen after load and shift the app switcher.
+function rangePicker(bounds) {
   const sel = document.getElementById("rangepick");
   if (!sel) return;
-  for (const r of RANGES) {
-    const o = document.createElement("option");
-    o.textContent = r.label;
-    sel.appendChild(o);
-  }
   const apply = () => {
-    const r = RANGES[sel.selectedIndex];
-    const min = r.ms == null ? bounds.min : Math.max(bounds.min, bounds.max - r.ms);
-    axisWindow = { min, max: bounds.max, shared: Boolean(defaultRangeDays && r.ms) };
+    const min = sel.value ? Math.max(bounds.min, bounds.max - sel.value * DAY) : bounds.min;
+    axisWindow = { min, max: bounds.max };
     for (const c of charts) {
       applyAxisWindow(c.options, axisWindow);
       c.update("none");
@@ -679,13 +662,9 @@ function rangePicker(bounds, defaultRangeDays) {
   };
   sel.onchange = () => {
     apply();
-    goal("range", { range: RANGES[sel.selectedIndex].label });
+    goal("range", { range: sel.selectedOptions[0].label });
   };
-  const index = RANGES.findIndex((r) => r.ms === defaultRangeDays * DAY);
-  if (index >= 0) {
-    sel.selectedIndex = index;
-    apply();
-  }
+  if (sel.value) apply(); // picked before the data came
 }
 
 // -----------------------------------------------------------------------------
@@ -747,7 +726,7 @@ async function main() {
   // Typography the sections in the same synchronous task as the render, so the
   // text is final before paint — no reflow once the charts come in.
   typographize(app);
-  rangePicker(bounds, page.defaultRangeDays);
+  rangePicker(bounds);
 }
 
 // --- roadmap modals (board + per-task dialogs are built into index.html at

@@ -122,7 +122,7 @@ test("AC-6 the controls bar carries a link switcher with aria-current on the cur
     assert.equal((bar.match(/aria-current="page"/g) ?? []).length, 1);
     assert.match(bar, new RegExp(`<a href="\\.\\./${current}/" [^>]*aria-current="page">`));
     assert.doesNotMatch(bar.match(/<nav[\s\S]*?<\/nav>/)[0], /<select/);
-    assert.match(bar, /<label>Range <select id="rangepick">/);
+    assert.match(bar, /<label>Range <select id="rangepick"><option value="">All time<\/option><option value="1825">/);
   }
 });
 
