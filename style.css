@@ -38,18 +38,23 @@
 /* iOS-style continuous corners where supported; falls back to normal rounding. */
 :where(*) { corner-shape: superellipse(1.8); }
 
+/* Below 1024px the app switcher sits in the page flow and only the range stays pinned:
+   a pinned switcher would run off a phone's left edge, where no scroll reaches it. */
+html { scroll-padding-top: 52px; } /* keeps a focused element clear of the pinned bar */
+
 #controls {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--sp-7) clamp(var(--sp-4), 5vw, var(--sp-7)) 0;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+#controls label {
   position: fixed;
   top: var(--sp-2);
   right: var(--sp-3);
   z-index: 10;
-  display: flex;
-  gap: var(--sp-2);
-  align-items: center;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
   color: var(--muted);
   background: color-mix(in srgb, var(--panel) 82%, transparent);
   backdrop-filter: blur(6px);
@@ -57,6 +62,7 @@
   border-radius: 8px;
   padding: var(--sp-1) var(--sp-2);
 }
+
 #controls select {
   font-family: var(--mono);
   font-size: 11px;
@@ -373,19 +379,67 @@ details.modules > summary {
 details.modules > summary:hover { color: var(--fg); }
 details.modules[open] > summary { margin-bottom: 6px; }
 
-/* App switcher in the controls bar: links, so a page can be shared and opened in a new tab. */
-#controls .apps {
+/* App switcher: links, so a page can be shared and opened in a new tab. */
+#controls .apps ul {
   display: flex;
   gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
+#controls .apps > ul { flex-direction: column; }
+#controls .apps > ul > li { display: flex; align-items: center; gap: var(--sp-3); }
+#controls .apps b { min-width: 7.5em; }
+
 #controls .apps a {
-  color: var(--muted);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  color: var(--text);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
 }
 
 #controls .apps a[aria-current="page"] {
-  color: var(--text);
-  border-bottom-color: currentColor;
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* shortcut: 1024px fits two brands with two platforms each; re-measure against the header when adding an app. */
+@media (min-width: 1024px) {
+  #controls {
+    position: fixed;
+    top: var(--sp-2);
+    right: var(--sp-3);
+    z-index: 10;
+    display: flex;
+    gap: var(--sp-4);
+    align-items: center;
+    margin: 0;
+    padding: var(--sp-1) var(--sp-2);
+    background: color-mix(in srgb, var(--panel) 82%, transparent);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  #controls label {
+    position: static;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    border: 0;
+  }
+
+  #controls .apps ul { gap: var(--sp-1); }
+  #controls .apps > ul { flex-direction: row; gap: var(--sp-4); }
+  #controls .apps > ul > li { gap: var(--sp-2); }
+  #controls .apps b { min-width: 0; }
+  #controls .apps a { min-height: 26px; padding: 0 var(--sp-2); border-radius: 6px; }
 }

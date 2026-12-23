@@ -8,7 +8,7 @@ import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { mascotHtml, phrasesDeclaration, render, SITE, versioned } from "./render-pages.mjs";
+import { mascotHtml, navHtml, phrasesDeclaration, render, SITE, versioned } from "./render-pages.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -122,9 +122,9 @@ test("AC-6 the controls bar carries a link switcher with aria-current on the cur
     assert.match(bar, /<a href="\.\.\/alpha\/"/);
     assert.match(bar, /<a href="\.\.\/beta\/"/);
     assert.equal((bar.match(/aria-current="page"/g) ?? []).length, 1);
-    assert.match(bar, new RegExp(`<a href="\\.\\./${current}/" aria-current="page">`));
+    assert.match(bar, new RegExp(`<a href="\\.\\./${current}/" [^>]*aria-current="page">`));
     assert.doesNotMatch(bar.match(/<nav[\s\S]*?<\/nav>/)[0], /<select/);
-    assert.match(bar, /<label>range <select id="rangepick">/);
+    assert.match(bar, /<label>Range <select id="rangepick">/);
   }
 });
 
@@ -151,6 +151,14 @@ test("AC-4 page.json is announced to the page only for the app that has one", as
   assert.match(await readFile(path.join(out, "beta/index.html"), "utf8"), /data-page-config=""/);
 });
 
+test("the switcher puts each brand's platforms in one group, whatever the order in apps.json", () => {
+  const apps = [["a", "One · iOS"], ["b", "Two · iOS"], ["c", "One · Android"]].map(([dir, eyebrow]) => ({ dir, eyebrow }));
+  const html = navHtml(apps, apps[0]);
+  assert.equal((html.match(/<b>/g) ?? []).length, 2);
+  assert.match(html, /<b>One<\/b><ul><li><a href="\.\.\/a\/"[^>]*>iOS<\/a><\/li><li><a href="\.\.\/c\/"[^>]*>Android<\/a><\/li><\/ul>/);
+  assert.throws(() => navHtml([{ dir: "x", eyebrow: "Solo" }], { dir: "x" }), /x: eyebrow must read/);
+});
+
 test("slice 3: both real pages carry both apps in the switcher, and the Android page is its own", async () => {
   const out = await mkdtemp(path.join(os.tmpdir(), "layout-real-"));
   await render({ appsPath: path.join(ROOT, "apps.json"), out });
@@ -161,7 +169,7 @@ test("slice 3: both real pages carry both apps in the switcher, and the Android 
     assert.match(controls(html), /<a href="\.\.\/drinkit-android\/"/);
     assert.equal((controls(html).match(/aria-current="page"/g) ?? []).length, 1);
   }
-  assert.match(controls(android), /<a href="\.\.\/drinkit-android\/" aria-current="page">Drinkit Android<\/a>/);
+  assert.match(controls(android), /<li><b>Drinkit<\/b><ul>.*<a href="\.\.\/drinkit-android\/" aria-label="Android, Drinkit" aria-current="page">Android<\/a>/);
   assert.match(android, /<title>Drinkit Android—Engineering<\/title>/);
   assert.match(android, /<code id="repo">dodobrands\/drinkit-mobile-android<\/code>/);
   assert.match(android, /data-page-config="page.json"/);

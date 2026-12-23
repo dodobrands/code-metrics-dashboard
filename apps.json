@@ -14,18 +14,18 @@
     "metrika": 114223577
   },
   {
-    "dir": "drinkit-android",
-    "repo": "dodobrands/drinkit-mobile-android",
-    "name": "Drinkit Android",
-    "eyebrow": "Drinkit · Android",
+    "dir": "dodo-android",
+    "repo": "dodobrands/dodo-mobile-android",
+    "name": "Dodo Android",
+    "eyebrow": "Dodo Pizza · Android",
     "heading": "Android Engineering",
-    "title": "Drinkit Android—Engineering",
-    "description": "Engineering hub for the Drinkit Android app — roadmap and a live view of the codebase’s modernization metrics.",
-    "ogTitle": "Android Engineering — Drinkit",
-    "ogDescription": "Roadmap and live code metrics for the Drinkit Android app.",
-    "lede": "Roadmap and a live look at the",
+    "title": "Dodo Android—Engineering",
+    "description": "Engineering hub for the Dodo Pizza Android app — a live view of Compose adoption, architecture, tests and code quality.",
+    "ogTitle": "Android Engineering — Dodo Pizza",
+    "ogDescription": "Compose adoption, architecture, tests and live code metrics for the Dodo Pizza Android app.",
+    "lede": "A live look at the",
     "roadmap": true,
-    "metrika": 114223578
+    "metrika": 114855135
   },
   {
     "dir": "drinkit-ios",
@@ -42,17 +42,17 @@
     "metrika": 115277463
   },
   {
-    "dir": "dodo-android",
-    "repo": "dodobrands/dodo-mobile-android",
-    "name": "Dodo Android",
-    "eyebrow": "Dodo Pizza · Android",
+    "dir": "drinkit-android",
+    "repo": "dodobrands/drinkit-mobile-android",
+    "name": "Drinkit Android",
+    "eyebrow": "Drinkit · Android",
     "heading": "Android Engineering",
-    "title": "Dodo Android—Engineering",
-    "description": "Engineering hub for the Dodo Pizza Android app — a live view of Compose adoption, architecture, tests and code quality.",
-    "ogTitle": "Android Engineering — Dodo Pizza",
-    "ogDescription": "Compose adoption, architecture, tests and live code metrics for the Dodo Pizza Android app.",
-    "lede": "A live look at the",
+    "title": "Drinkit Android—Engineering",
+    "description": "Engineering hub for the Drinkit Android app — roadmap and a live view of the codebase’s modernization metrics.",
+    "ogTitle": "Android Engineering — Drinkit",
+    "ogDescription": "Roadmap and live code metrics for the Drinkit Android app.",
+    "lede": "Roadmap and a live look at the",
     "roadmap": true,
-    "metrika": 114855135
+    "metrika": 114223578
   }
 ]
