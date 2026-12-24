@@ -18,11 +18,17 @@ goal types; `app.js` does not send extra events for them.
 To measure mascot use, select the app’s counter and the `mascot_click` goal. Compare goal
 completions (clicks) with visitors who reached the goal (distinct visitors) over the same period.
 
+## Get a counter
+
+Every app on the dashboard must have a counter. Aleksey Berezka ([@AllDmeat](https://github.com/AllDmeat))
+creates it, aligns it with the others and adds its ID to `apps.json`. All counters live on the work
+Yandex account, never on a personal one.
+
 ## Align the counters
 
 For every `metrika` ID in `apps.json`, compare active goals by name, type and conditions, not by numeric ID. Add missing equivalents without deleting goals that hold history. Check automatic goals as well as the JavaScript goals above. Match Webvisor, click and link tracking, bounce tracking, automatic goals, time zone, robot filtering and the active “exclude my visits” filter. Read the goals and settings back from every counter after making changes.
 
-The counters belong to the work Yandex account. Its OAuth token (`metrika:read` +
+The OAuth token of the work Yandex account (`metrika:read` +
 `metrika:write`) is in 1Password, vault **Mobile Leads**, item **Yandex Metrika
 code-metrics-dashboard**. Counters, goals and filters are managed through the
 [Management API](https://yandex.ru/dev/metrika/en/management/), which has no official CLI:
