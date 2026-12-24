@@ -50,5 +50,17 @@
     "lede": "Roadmap and a live look at the",
     "roadmap": true,
     "metrika": 114223578
+  },
+  {
+    "dir": "mydodo",
+    "repo": "dodopizza/flutter_drive",
+    "brand": "MyDodo",
+    "platform": "Flutter",
+    "title": "MyDodo Flutter—Engineering",
+    "description": "Engineering hub for the MyDodo courier app — a live view of tests, logic coverage, end-to-end runs and the move to the new design system.",
+    "ogTitle": "Flutter Engineering — MyDodo",
+    "ogDescription": "Tests, logic coverage, end-to-end runs and live code metrics for the MyDodo courier app.",
+    "lede": "A live look at the",
+    "roadmap": false
   }
 ]

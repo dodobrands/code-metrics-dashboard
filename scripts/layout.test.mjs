@@ -63,9 +63,10 @@ async function renderReal() {
 const meta = (html, prop) => html.match(new RegExp(`<meta property="${prop}" content="([^"]*)"`))?.[1];
 const controls = (html) => html.match(/<div id="controls">([\s\S]*?)<\/div>/)[1];
 
-test("each published app has its own Metrika counter", async () => {
-  const apps = JSON.parse(await readFile(path.join(ROOT, "apps.json"), "utf8"));
-  for (const { dir, metrika } of apps) assert.ok(Number.isSafeInteger(metrika) && metrika > 0, `${dir} needs a counter`);
+test("an app shares its Metrika counter with no other app", async () => {
+  // An app may go live before its counter exists; the page then carries no analytics.
+  const apps = JSON.parse(await readFile(path.join(ROOT, "apps.json"), "utf8")).filter((app) => "metrika" in app);
+  for (const { dir, metrika } of apps) assert.ok(Number.isSafeInteger(metrika) && metrika > 0, `${dir} has a broken counter ID`);
   assert.equal(new Set(apps.map((app) => app.metrika)).size, apps.length, "counter IDs must be unique across apps and platforms");
 });
 

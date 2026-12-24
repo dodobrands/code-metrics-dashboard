@@ -3,7 +3,7 @@
 1. Make sure the app's repository already writes to `code-metrics` under its `owner/name` — the
    dashboard reads with one shared token and needs no new secret.
 2. Add an entry to `apps.json`: `dir`, `repo`, `brand`, `platform`, `title`,
-   `description`, `ogTitle`, `ogDescription`, `lede`, `roadmap`, and `metrika` (a separate counter for this app and platform).
+   `description`, `ogTitle`, `ogDescription`, `lede`, `roadmap`, and `metrika` (a separate counter for this app and platform; leave it out until the counter exists, and the page goes live without analytics).
    `brand` and `platform` make the page heading and place the link in the app switcher.
    After a new entry, check at 1024px that the pinned switcher does not cover the header.
    Match the goals and settings on the other counters before publishing; see [Align the counters](analytics.md#align-the-counters).

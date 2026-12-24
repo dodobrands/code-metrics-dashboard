@@ -1,0 +1,54 @@
+[
+  {
+    "id": "tests-total",
+    "group": "Tests",
+    "title": "Tests",
+    "note": "test, testWidgets and blocTest declarations; a test declared in a loop counts once",
+    "kind": "line",
+    "series": [
+      "Tests:Total"
+    ],
+    "selfBounds": true,
+    "latest": true
+  },
+  {
+    "id": "tests-coverage",
+    "group": "Tests",
+    "title": "Logic coverage",
+    "note": "line coverage of the logic; UI, models, DTOs, enums and DI are left out",
+    "kind": "line",
+    "series": [
+      "Coverage:Logic"
+    ],
+    "selfBounds": true,
+    "latest": true,
+    "percent": true
+  },
+  {
+    "id": "tests-e2e",
+    "group": "Tests",
+    "title": "End-to-end runs",
+    "note": "runs on the main development branch over the previous 7 days, by how they ended",
+    "kind": "share",
+    "series": [
+      "E2E:Green",
+      "E2E:ScenariosFailed",
+      "E2E:Environment",
+      "E2E:BuildFailed"
+    ],
+    "selfBounds": true,
+    "latest": true
+  },
+  {
+    "id": "ds-legacy-palette",
+    "group": "Design system",
+    "title": "Legacy palette",
+    "note": "uses of the old colors in features, screens and widgets",
+    "kind": "line",
+    "series": [
+      "Colors:LegacyUses"
+    ],
+    "selfBounds": true,
+    "latest": true
+  }
+]
