@@ -61,6 +61,7 @@
     "ogTitle": "Flutter Engineering — MyDodo",
     "ogDescription": "Tests, logic coverage, end-to-end runs and live code metrics for the MyDodo courier app.",
     "lede": "A live look at the",
-    "roadmap": false
+    "roadmap": false,
+    "metrika": 115551148
   }
 ]
