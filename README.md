@@ -2,7 +2,7 @@
 
 The engineering dashboards for Dodo's mobile apps now live at
 **https://mobile-engineering.dodo-ai-platform.io/**. Their source moved to
-`dodo-ai-platform/mobile-engineering`.
+`dodo-ai-platform/mobile-engineering`, which is private; the history up to the move stays here.
 
 This repository only redirects the old address, `dodobrands.github.io/code-metrics-dashboard`.
 Keep it, and keep its name: GitHub Pages
