@@ -1,0 +1,16 @@
+{
+  "labels": {
+    "Tests:Total": "Tests",
+    "Coverage:Logic": "Logic coverage",
+    "E2E:Green": "Passed",
+    "E2E:ScenariosFailed": "Scenarios failed",
+    "E2E:Environment": "Environment failure",
+    "E2E:BuildFailed": "Build failed",
+    "Colors:LegacyUses": "Uses"
+  },
+  "groupNotes": {
+    "Tests": "How the test suite grows, how much of the logic it covers, and how the end-to-end runs end.",
+    "Design system": "What is left of the old color palette."
+  },
+  "sharedRange": true
+}

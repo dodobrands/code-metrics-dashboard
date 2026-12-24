@@ -27,6 +27,12 @@
       "subtitle": "Compose · Architecture · Tests · Live metrics",
       "eyebrow": "DODO PIZZA · ANDROID",
       "output": "dodo-android/og.png"
+    },
+    {
+      "title": "Flutter Engineering",
+      "subtitle": "Tests · Coverage · E2E · Live metrics",
+      "eyebrow": "MYDODO · FLUTTER",
+      "output": "mydodo/og.png"
     }
   ]
 }

@@ -12,6 +12,7 @@ app; every app lives at `…/<dir>/`, and that is the link to share.
 | Drinkit Android | `dodobrands/drinkit-mobile-android` | [`drinkit-android/`](https://dodobrands.github.io/code-metrics-dashboard/drinkit-android/) |
 | Drinkit iOS | `dodobrands/drinkit-mobile-ios` | [`drinkit-ios/`](https://dodobrands.github.io/code-metrics-dashboard/drinkit-ios/) |
 | Dodo Pizza Android | `dodobrands/dodo-mobile-android` | [`dodo-android/`](https://dodobrands.github.io/code-metrics-dashboard/dodo-android/) |
+| MyDodo Flutter | `dodopizza/flutter_drive` | [`mydodo/`](https://dodobrands.github.io/code-metrics-dashboard/mydodo/) |
 
 ## Preview locally
 
