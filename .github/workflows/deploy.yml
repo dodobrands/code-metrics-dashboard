@@ -3,8 +3,6 @@ name: Deploy
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 5 * * *" # daily 05:17 UTC
   workflow_dispatch:
 
 concurrency:
@@ -14,62 +12,14 @@ concurrency:
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
-    # Needs secrets: CODEMETRICS_READER_APP_PRIVATE_KEY (org, with the CODEMETRICS_READER_APP_CLIENT_ID variable), CODEMETRICS_READ_TOKEN, KAITEN_TOKEN; org variable CODEMETRICS_URL, repo variable KAITEN_URL.
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7
+      - run: bash build.sh _site
+      - uses: actions/upload-pages-artifact@v5
 
-      # All tooling (node, esbuild, linters, swift, python, codemetrics) comes from mise.toml.
-      # codemetrics is a private cross-org release, so mise needs a token that can read it:
-      # an installation token of the dodo-ai-code-metrics-reader app, scoped to that repo.
-      # Pass it through the action's github_token input, not env: the action exports
-      # MISE_GITHUB_TOKEN from that input (defaulting to the repo-scoped
-      # github.token), and MISE_GITHUB_TOKEN outranks GITHUB_TOKEN in mise.
-      - uses: actions/create-github-app-token@v3
-        id: codemetrics-token
-        with:
-          client-id: ${{ vars.CODEMETRICS_READER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.CODEMETRICS_READER_APP_PRIVATE_KEY }}
-          owner: dodo-ai-platform
-          repositories: code-metrics
-      - uses: jdx/mise-action@v5
-        with:
-          github_token: ${{ steps.codemetrics-token.outputs.token }}
-
-      - run: npm ci
-      - run: bash scripts/build.sh
-
-      - name: Fetch + build metrics
-        env:
-          CODEMETRICS_URL: ${{ vars.CODEMETRICS_URL }}
-          CODEMETRICS_TOKEN: ${{ secrets.CODEMETRICS_READ_TOKEN }}
-          # Roadmap cards of apps with roadmap/kaiten.json (scripts/kaiten-roadmap.mjs).
-          KAITEN_URL: ${{ vars.KAITEN_URL }}
-          KAITEN_TOKEN: ${{ secrets.KAITEN_TOKEN }}
-          # Distributed tracing: ship the CLI's client spans to alloy-frontend, so a
-          # dashboard build traces the `codemetrics get` end to end (CLI -> code-metrics).
-          OTEL_EXPORTER_OTLP_ENDPOINT: ${{ vars.ALLOY_OTLP_ENDPOINT }}
-          OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
-          OTEL_EXPORTER_OTLP_HEADERS: "Authorization=Bearer ${{ secrets.ALLOY_OTLP_TOKEN }}"
-          OTEL_SERVICE_NAME: codemetrics
-        run: bash scripts/build-apps.sh
-
-      # Render the Open Graph share cards from og.json (gitignored build output).
-      # ImageMagick via mise (aqua, linux-only — fine on this runner); the mono
-      # font is the one system package that can't come through mise.
-      - name: Generate share images
-        run: |
-          sudo apt-get install -y -qq fonts-dejavu-core
-          mise x "aqua:ImageMagick/ImageMagick@latest" -- bash scripts/og-image.sh
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: .
-
-  # Keep deploy rerunnable without uploading a second artifact to the same run.
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -80,6 +30,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Deploy to Pages
-        id: deploy
+      - id: deploy
         uses: actions/deploy-pages@v5

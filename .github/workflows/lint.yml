@@ -1,8 +1,6 @@
 name: Lint
 
 on:
-  push:
-    branches: [main]
   pull_request:
   merge_group:
 
@@ -10,49 +8,17 @@ permissions:
   contents: read
 
 jobs:
-  lint:
+  lint: # the check the main branch ruleset requires
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Pages are stamped from templates/ at build time. The template must keep the
-      # roadmap markers empty, and no generated index.html may be tracked.
-      - name: templates keep an empty roadmap, generated pages stay untracked
+      - name: Every old address points at its counterpart on the new site
         run: |
-          grep -q '<!--roadmap:board:start--><!--roadmap:board:end-->' templates/app.html
-          grep -q '<!--roadmap:dialogs:start--><!--roadmap:dialogs:end-->' templates/app.html
-          if git ls-files | grep -Ex '([^/]+/)?index\.html'; then
-            echo "::error::a generated index.html is tracked — pages come from templates/ (see scripts/render-pages.mjs)"
-            exit 1
-          fi
-      # codemetrics (in mise.toml) is a private cross-org release — mise needs a token
-      # that can read it, or the install step fails: an installation token of the
-      # dodo-ai-code-metrics-reader app, scoped to that repo. Pass it through the
-      # action's github_token input, not env: the action exports MISE_GITHUB_TOKEN from
-      # that input (defaulting to the repo-scoped github.token), and
-      # MISE_GITHUB_TOKEN outranks GITHUB_TOKEN in mise's token lookup.
-      - uses: actions/create-github-app-token@v3
-        id: codemetrics-token
-        with:
-          client-id: ${{ vars.CODEMETRICS_READER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.CODEMETRICS_READER_APP_PRIVATE_KEY }}
-          owner: dodo-ai-platform
-          repositories: code-metrics
-      - uses: jdx/mise-action@v5
-        with:
-          github_token: ${{ steps.codemetrics-token.outputs.token }}
-      - run: npm ci
-      - run: biome check .
-      - run: node scripts/render-pages.mjs
-      - run: html-validate index.html ./*/index.html
-      - run: actionlint
-      - run: node scripts/typography.mjs
-      - run: node scripts/latin-only.mjs
-      - run: node scripts/latin-only.test.mjs
-      - run: node scripts/typo.test.mjs
-      - run: node scripts/layout.test.mjs
-      - run: node scripts/page.test.mjs
-      - run: node scripts/kaiten-roadmap.test.mjs
-      # The whole per-app pipeline on a fixture, in a scratch copy — needs swift (from mise).
-      - run: bash scripts/layout-dry-run.sh
-      # The data build on a fixture: live-series filter and label shortening for bar families.
-      - run: bash scripts/build-fixture-test.sh
+          bash build.sh _site
+          new=https://mobile-engineering.dodo-ai-platform.io
+          grep -qF "href=\"$new/\">Open" _site/index.html
+          grep -qF "href=\"$new/\">Open" _site/404.html
+          for dir in dodo-ios dodo-android drinkit-ios drinkit-android mydodo; do
+            grep -qF "href=\"$new/$dir/\">Open" "_site/$dir/index.html"
+          done
+          if grep -rF '{{' _site; then exit 1; fi
